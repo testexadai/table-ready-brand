@@ -9,10 +9,10 @@ export function CTA() {
           <div className="max-w-3xl mx-auto space-y-8">
             <div className="space-y-4">
               <h2 className="text-3xl lg:text-5xl font-bold">
-                Pronto para modernizar seu negócio?
+                Pronto para automatizar seus trades?
               </h2>
               <p className="text-xl text-primary-foreground/90">
-                Junte-se a centenas de estabelecimentos que já aumentaram suas vendas com o RestaurantOS
+                Junte-se a milhares de traders que já maximizaram seus lucros com o CryptoBot
               </p>
             </div>
 
@@ -22,7 +22,7 @@ export function CTA() {
                 variant="outline" 
                 className="bg-background text-foreground hover:bg-background/90 border-0 shadow-lg text-lg px-8 py-6"
               >
-                Teste Grátis por 14 Dias
+                Começar Agora
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
               <Button 
@@ -37,19 +37,19 @@ export function CTA() {
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-8 text-sm text-primary-foreground/90">
               <div className="flex items-center space-x-2">
                 <CheckCircle className="h-4 w-4" />
-                <span>14 dias grátis</span>
+                <span>ROI Comprovado</span>
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle className="h-4 w-4" />
-                <span>Sem cartão de crédito</span>
+                <span>Sem Custódia</span>
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle className="h-4 w-4" />
-                <span>Setup em 5 minutos</span>
+                <span>Setup Instantâneo</span>
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle className="h-4 w-4" />
-                <span>Suporte completo</span>
+                <span>Suporte 24/7</span>
               </div>
             </div>
           </div>

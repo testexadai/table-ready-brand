@@ -10,12 +10,12 @@ export function Footer() {
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
               <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">R</span>
+                <span className="text-primary-foreground font-bold text-lg">C</span>
               </div>
-              <span className="font-bold text-xl">RestaurantOS</span>
+              <span className="font-bold text-xl">CryptoBot</span>
             </div>
             <p className="text-muted-foreground">
-              A plataforma completa para modernizar bares e pizzarias com tecnologia de ponta.
+              A plataforma líder em trading automatizado e inteligência artificial para cripto.
             </p>
           </div>
 
@@ -57,7 +57,7 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <p className="text-muted-foreground text-sm">
-            © 2024 RestaurantOS. Todos os direitos reservados.
+            © 2024 CryptoBot. Todos os direitos reservados.
           </p>
           <div className="flex space-x-6 text-sm">
             <NavLink href="/terms">Termos de Uso</NavLink>

@@ -8,61 +8,29 @@ import {
   TrendingUp, 
   TrendingDown, 
   DollarSign, 
-  ShoppingCart, 
-  Users, 
-  Calendar,
+  Zap,
+  Activity,
   Clock,
-  Eye
+  ArrowUpRight,
+  Plus,
+  Wallet
 } from "lucide-react";
-
-const stats = [
-  {
-    title: "Receita Total",
-    value: "R$ 12.847",
-    change: "+12.5%",
-    trend: "up" as const,
-    icon: DollarSign,
-    description: "vs. mês anterior"
-  },
-  {
-    title: "Pedidos",
-    value: "148",
-    change: "+8.2%",
-    trend: "up" as const,
-    icon: ShoppingCart,
-    description: "este mês"
-  },
-  {
-    title: "Clientes",
-    value: "89",
-    change: "-2.1%",
-    trend: "down" as const,
-    icon: Users,
-    description: "clientes ativos"
-  },
-  {
-    title: "Visualizações",
-    value: "2.847",
-    change: "+18.7%",
-    trend: "up" as const,
-    icon: Eye,
-    description: "no menu digital"
-  }
-];
-
-const recentOrders = [
-  { id: "#001", customer: "Maria Silva", items: "Pizza Margherita, Coca-Cola", value: "R$ 45,90", status: "preparing", time: "há 5 min" },
-  { id: "#002", customer: "João Santos", items: "Pizza Calabresa, Guaraná", value: "R$ 52,00", status: "ready", time: "há 12 min" },
-  { id: "#003", customer: "Ana Costa", items: "Pizza Portuguesa, Suco", value: "R$ 48,50", status: "delivered", time: "há 25 min" },
-  { id: "#004", customer: "Pedro Lima", items: "Pizza Quatro Queijos", value: "R$ 55,00", status: "pending", time: "há 3 min" },
-];
+import {
+  Area,
+  AreaChart,
+  Tooltip,
+  XAxis,
+  YAxis,
+  CartesianGrid
+} from "recharts";
+import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
+import { useCryptoBot } from "@/hooks/use-crypto-bot";
 
 const getStatusVariant = (status: string) => {
   switch (status) {
     case "pending": return "secondary";
-    case "preparing": return "warning";
-    case "ready": return "success";
-    case "delivered": return "outline";
+    case "completed": return "success";
+    case "failed": return "destructive";
     default: return "secondary";
   }
 };
@@ -70,18 +38,53 @@ const getStatusVariant = (status: string) => {
 const getStatusLabel = (status: string) => {
   switch (status) {
     case "pending": return "Pendente";
-    case "preparing": return "Preparando";
-    case "ready": return "Pronto";
-    case "delivered": return "Entregue";
+    case "completed": return "Concluído";
+    case "failed": return "Falhou";
     default: return status;
   }
 };
 
 export default function Dashboard() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const { balance, profit24h, activeBots, volume24h, trades, chartData } = useCryptoBot();
+
+  const stats = [
+    {
+      title: "Saldo Total",
+      value: `$${balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      change: "+12.5%",
+      trend: "up" as const,
+      icon: Wallet,
+      description: "nas últimas 24h"
+    },
+    {
+      title: "Lucro 24h",
+      value: `${profit24h >= 0 ? "+" : ""}$${profit24h.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      change: "+8.2%",
+      trend: profit24h >= 0 ? "up" as const : "down" as const,
+      icon: TrendingUp,
+      description: "performance diária"
+    },
+    {
+      title: "Bots Ativos",
+      value: `${activeBots} / 15`,
+      change: "Estável",
+      trend: "up" as const,
+      icon: Zap,
+      description: "capacidade atual"
+    },
+    {
+      title: "Volume 24h",
+      value: `$${(volume24h / 1000).toFixed(1)}k`,
+      change: "+18.7%",
+      trend: "up" as const,
+      icon: Activity,
+      description: "volume de trading"
+    }
+  ];
 
   return (
-    <div className="flex h-screen bg-background">
+    <div className="flex h-screen bg-background text-foreground">
       <Sidebar 
         collapsed={sidebarCollapsed} 
         onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -95,12 +98,17 @@ export default function Dashboard() {
             {/* Header */}
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-3xl font-bold">Boa tarde, João!</h1>
+                <h1 className="text-3xl font-bold">Bem-vindo, Trader!</h1>
                 <p className="text-muted-foreground">
-                  Aqui está um resumo do seu estabelecimento hoje.
+                  Sua frota de bots está operando conforme o esperado.
                 </p>
               </div>
-              <Button>Ver Relatório Completo</Button>
+              <div className="flex gap-3">
+                <Button variant="outline">Exportar Dados</Button>
+                <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+                  <Plus className="mr-2 h-4 w-4" /> Novo Bot
+                </Button>
+              </div>
             </div>
 
             {/* Stats Grid */}
@@ -131,34 +139,90 @@ export default function Dashboard() {
               ))}
             </div>
 
-            <div className="grid lg:grid-cols-2 gap-6">
-              {/* Recent Orders */}
-              <Card className="border-border">
+            {/* Performance Chart */}
+            <Card className="border-border">
+              <CardHeader>
+                <CardTitle>Performance do Portfólio (24h)</CardTitle>
+              </CardHeader>
+              <CardContent className="h-[300px] w-full pt-4">
+                <ChartContainer
+                  config={{
+                    value: {
+                      label: "Valor (USD)",
+                      color: "hsl(var(--primary))",
+                    },
+                  }}
+                  className="h-full w-full"
+                >
+                  <AreaChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
+                        <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                    <XAxis
+                      dataKey="time"
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                    />
+                    <YAxis
+                      hide
+                      domain={['dataMin - 500', 'dataMax + 500']}
+                    />
+                    <Tooltip content={<ChartTooltipContent />} />
+                    <Area
+                      type="monotone"
+                      dataKey="value"
+                      stroke="hsl(var(--primary))"
+                      strokeWidth={2}
+                      fillOpacity={1}
+                      fill="url(#colorValue)"
+                    />
+                  </AreaChart>
+                </ChartContainer>
+              </CardContent>
+            </Card>
+
+            <div className="grid lg:grid-cols-3 gap-6">
+              {/* Recent Trades */}
+              <Card className="lg:col-span-2 border-border">
                 <CardHeader>
                   <div className="flex items-center justify-between">
-                    <CardTitle>Pedidos Recentes</CardTitle>
-                    <Badge variant="secondary">4 novos</Badge>
+                    <CardTitle>Execuções Recentes</CardTitle>
+                    <Badge variant="secondary">{trades.length} trades ativos</Badge>
                   </div>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {recentOrders.map((order) => (
-                      <div key={order.id} className="flex items-center space-x-4 p-3 rounded-lg hover:bg-muted/50 transition-colors">
+                    {trades.map((trade) => (
+                      <div key={trade.id} className="flex items-center space-x-4 p-3 rounded-lg hover:bg-muted/50 transition-colors">
+                        <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+                          {trade.type === 'buy' ? (
+                            <Plus className="h-5 w-5 text-success" />
+                          ) : (
+                            <Activity className="h-5 w-5 text-primary" />
+                          )}
+                        </div>
                         <div className="flex-1 space-y-1">
                           <div className="flex items-center space-x-2">
-                            <span className="font-medium">{order.id}</span>
-                            <Badge variant={getStatusVariant(order.status)} className="text-xs">
-                              {getStatusLabel(order.status)}
+                            <span className="font-bold">{trade.pair}</span>
+                            <Badge variant={trade.type === 'buy' ? 'success' : 'default'} className="text-[10px] uppercase">
+                              {trade.type}
+                            </Badge>
+                            <Badge variant={getStatusVariant(trade.status)} className="text-[10px]">
+                              {getStatusLabel(trade.status)}
                             </Badge>
                           </div>
-                          <p className="text-sm font-medium">{order.customer}</p>
-                          <p className="text-xs text-muted-foreground">{order.items}</p>
+                          <p className="text-xs text-muted-foreground">{trade.id} • {trade.price}</p>
                         </div>
                         <div className="text-right space-y-1">
-                          <p className="font-medium">{order.value}</p>
-                          <p className="text-xs text-muted-foreground flex items-center">
+                          <p className="font-medium">{trade.value}</p>
+                          <p className="text-xs text-muted-foreground flex items-center justify-end">
                             <Clock className="h-3 w-3 mr-1" />
-                            {order.time}
+                            {trade.time}
                           </p>
                         </div>
                       </div>
@@ -166,33 +230,33 @@ export default function Dashboard() {
                   </div>
                   <div className="mt-4 pt-4 border-t border-border">
                     <Button variant="outline" className="w-full">
-                      Ver Todos os Pedidos
+                      Ver Histórico Completo
                     </Button>
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Quick Actions */}
+              {/* Bot Controls */}
               <Card className="border-border">
                 <CardHeader>
-                  <CardTitle>Ações Rápidas</CardTitle>
+                  <CardTitle>Controle de Bots</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <Button className="w-full justify-start" variant="outline">
-                    <ShoppingCart className="mr-2 h-4 w-4" />
-                    Novo Pedido Manual
+                    <Zap className="mr-2 h-4 w-4 text-warning" />
+                    Iniciar Bot de Arbitragem
                   </Button>
                   <Button className="w-full justify-start" variant="outline">
-                    <Calendar className="mr-2 h-4 w-4" />
-                    Nova Reserva
+                    <TrendingUp className="mr-2 h-4 w-4 text-success" />
+                    Novo Bot de Tendência
                   </Button>
                   <Button className="w-full justify-start" variant="outline">
-                    <Users className="mr-2 h-4 w-4" />
-                    Adicionar Cliente
+                    <Wallet className="mr-2 h-4 w-4 text-primary" />
+                    Adicionar Fundos (API)
                   </Button>
                   <Button className="w-full justify-start" variant="outline">
-                    <Eye className="mr-2 h-4 w-4" />
-                    Visualizar Menu Público
+                    <ArrowUpRight className="mr-2 h-4 w-4 text-info" />
+                    Configurar Webhooks
                   </Button>
                 </CardContent>
               </Card>

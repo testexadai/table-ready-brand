@@ -7,36 +7,36 @@ import {
 
 const faqs = [
   {
-    question: "Como funciona o teste grátis?",
-    answer: "Você tem 14 dias para testar todas as funcionalidades sem limitações. Não é necessário cartão de crédito para começar e você pode cancelar a qualquer momento."
+    question: "O CryptoBot tem custódia dos meus fundos?",
+    answer: "Não. Seus fundos permanecem sempre na sua exchange. O CryptoBot utiliza chaves API apenas com permissão de trading para executar ordens em seu nome."
   },
   {
-    question: "Posso personalizar completamente a aparência?",
-    answer: "Sim! Com nosso sistema white-label você pode personalizar logo, cores, tipografia, domínio e até mesmo textos da interface para que o sistema tenha a cara do seu estabelecimento."
+    question: "Quais exchanges são suportadas?",
+    answer: "Suportamos as principais exchanges do mercado, incluindo Binance, Coinbase, Kraken, KuCoin, OKX e Bybit."
   },
   {
-    question: "O sistema funciona no celular?",
-    answer: "Perfeitamente! Tanto o dashboard administrativo quanto o menu digital para seus clientes são 100% responsivos e funcionam em qualquer dispositivo."
+    question: "Preciso deixar meu computador ligado?",
+    answer: "Não. Nossos bots rodam 24/7 em servidores de nuvem de alta performance e baixa latência, garantindo que você nunca perca uma oportunidade de trade."
   },
   {
-    question: "Como meus clientes fazem pedidos?",
-    answer: "Seus clientes acessam seu menu digital pelo celular, escolhem os itens, fazem o pedido online e você recebe a notificação instantaneamente no seu dashboard."
+    question: "Como as estratégias de IA funcionam?",
+    answer: "Nossos modelos de IA analisam milhões de pontos de dados, incluindo preço, volume, indicadores técnicos e sentimento social para tomar decisões de trading otimizadas."
   },
   {
-    question: "Preciso de conhecimento técnico?",
-    answer: "Não! O sistema foi feito para ser simples. Configuração em 5 minutos, interface intuitiva e suporte completo para te ajudar em qualquer dúvida."
+    question: "É seguro usar chaves API?",
+    answer: "Sim. Suas chaves API são criptografadas com AES-256 e armazenadas de forma segura. Recomendamos sempre desabilitar a permissão de saque nas configurações da sua exchange."
   },
   {
-    question: "Posso integrar com outros sistemas?",
-    answer: "Oferecemos integrações com principais gateways de pagamento, delivery, sistemas fiscais e APIs personalizadas para empresas."
+    question: "Posso testar sem arriscar dinheiro real?",
+    answer: "Sim! Oferecemos um modo de 'Paper Trading' (Simulador) onde você pode testar suas estratégias com dinheiro virtual antes de ir para o mercado real."
   },
   {
-    question: "E se eu quiser cancelar?",
-    answer: "Você pode cancelar a qualquer momento, sem multas ou taxas. Seus dados ficam disponíveis por 30 dias caso queira reativar sua conta."
+    question: "Quais são as taxas sobre o lucro?",
+    answer: "Nenhuma. O CryptoBot opera em um modelo de assinatura mensal fixa. Todo o lucro gerado pelos bots é 100% seu."
   },
   {
-    question: "Tem suporte em português?",
-    answer: "Sim! Oferecemos suporte completo em português por chat, email e telefone, com horários estendidos para te ajudar quando precisar."
+    question: "Tenho suporte em português?",
+    answer: "Sim! Nossa equipe de suporte fala português e está disponível 24/7 para ajudar com configurações, estratégias e dúvidas técnicas."
   }
 ];
 
@@ -49,7 +49,7 @@ export function FAQ() {
             Perguntas Frequentes
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Tire suas dúvidas sobre o RestaurantOS
+            Tire suas dúvidas sobre o CryptoBot
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export function FAQ() {
               Fale conosco pelo chat
             </a>
             <a 
-              href="mailto:suporte@restaurantos.com" 
+              href="mailto:suporte@cryptobot.com"
               className="text-primary hover:underline font-medium"
             >
               Envie um email

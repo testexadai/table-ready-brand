@@ -6,29 +6,29 @@ import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import {
   BarChart3,
-  Calendar,
   ChevronLeft,
   ChevronRight,
   Home,
-  Menu,
-  Palette,
+  Zap,
+  LayoutGrid,
   Settings,
-  ShoppingCart,
-  Users,
-  LogOut
+  History,
+  Shield,
+  LogOut,
+  Globe
 } from "lucide-react";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: Home },
-  { name: "Pedidos", href: "/dashboard/orders", icon: ShoppingCart, badge: "3" },
-  { name: "Reservas", href: "/dashboard/reservations", icon: Calendar },
-  { name: "Menu Digital", href: "/dashboard/menu", icon: Menu },
-  { name: "Relatórios", href: "/dashboard/reports", icon: BarChart3 },
-  { name: "Equipe", href: "/dashboard/team", icon: Users },
+  { name: "Meus Bots", href: "/dashboard/bots", icon: Zap, badge: "2" },
+  { name: "Mercados", href: "/dashboard/markets", icon: Globe },
+  { name: "Portfólio", href: "/dashboard/portfolio", icon: LayoutGrid },
+  { name: "Histórico", href: "/dashboard/history", icon: History },
+  { name: "Performance", href: "/dashboard/reports", icon: BarChart3 },
 ];
 
 const settings = [
-  { name: "Personalização", href: "/dashboard/branding", icon: Palette },
+  { name: "Segurança & API", href: "/dashboard/security", icon: Shield },
   { name: "Configurações", href: "/dashboard/settings", icon: Settings },
 ];
 
@@ -56,11 +56,11 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
           {!collapsed && (
             <div className="flex items-center space-x-2">
               <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">R</span>
+                <span className="text-primary-foreground font-bold text-lg">C</span>
               </div>
               <div>
-                <h1 className="font-semibold text-sm">Pizzaria do João</h1>
-                <p className="text-xs text-muted-foreground">Plano Professional</p>
+                <h1 className="font-semibold text-sm">Trader Alpha</h1>
+                <p className="text-xs text-muted-foreground">Plano Pro</p>
               </div>
             </div>
           )}
