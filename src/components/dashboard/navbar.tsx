@@ -42,6 +42,7 @@ export function Navbar() {
           size="icon"
           onClick={toggleDarkMode}
           className="h-9 w-9"
+          aria-label="Alternar tema"
         >
           {darkMode ? (
             <Sun className="h-4 w-4" />
@@ -52,7 +53,12 @@ export function Navbar() {
 
         {/* Notifications */}
         <div className="relative">
-          <Button variant="ghost" size="icon" className="h-9 w-9">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-9 w-9"
+            aria-label="Ver notificações"
+          >
             <Bell className="h-4 w-4" />
           </Button>
           <Badge className="absolute -top-1 -right-1 h-5 w-5 text-xs bg-primary text-primary-foreground p-0 flex items-center justify-center">
@@ -63,7 +69,11 @@ export function Navbar() {
         {/* User menu */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="relative h-9 w-9 rounded-full">
+            <Button
+              variant="ghost"
+              className="relative h-9 w-9 rounded-full"
+              aria-label="Menu do usuário"
+            >
               <Avatar className="h-9 w-9">
                 <AvatarImage src="/avatars/01.png" alt="João Silva" />
                 <AvatarFallback>JS</AvatarFallback>
