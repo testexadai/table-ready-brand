@@ -11,20 +11,20 @@ export function Hero() {
           <div className="space-y-8 animate-fade-in">
             <div className="space-y-4">
               <h1 className="text-4xl lg:text-6xl font-bold tracking-tight">
-                O sistema completo para{" "}
+                Trading automatizado com{" "}
                 <span className="bg-gradient-hero bg-clip-text text-transparent">
-                  seu bar ou pizzaria
+                  inteligência artificial
                 </span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed">
-                Plataforma white-label com menu digital, pedidos online, reservas e relatórios. 
-                Configure sua marca e comece a vender em minutos.
+                Plataforma avançada de trading algorítmico. Maximize seus lucros com bots
+                estratégicos, multi-exchange e análise de mercado em tempo real.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="text-lg px-8 py-6 shadow-lg">
-                Teste Grátis por 14 Dias
+                Começar Agora
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
               <Button variant="outline" size="lg" className="text-lg px-8 py-6">
@@ -36,15 +36,15 @@ export function Hero() {
             <div className="flex items-center space-x-8 text-sm text-muted-foreground">
               <div className="flex items-center space-x-2">
                 <span className="w-2 h-2 bg-success rounded-full"></span>
-                <span>Setup em 5 minutos</span>
+                <span>Setup Instantâneo</span>
               </div>
               <div className="flex items-center space-x-2">
                 <span className="w-2 h-2 bg-success rounded-full"></span>
-                <span>Sem taxa de setup</span>
+                <span>Multi-Exchange</span>
               </div>
               <div className="flex items-center space-x-2">
                 <span className="w-2 h-2 bg-success rounded-full"></span>
-                <span>Suporte 24/7</span>
+                <span>Segurança de Elite</span>
               </div>
             </div>
           </div>
@@ -54,7 +54,7 @@ export function Hero() {
             <div className="relative">
               <img
                 src={heroImage}
-                alt="Dashboard do RestaurantOS mostrando interface de pedidos e menu"
+                alt="Dashboard do CryptoBot mostrando interface de trading e performance"
                 className="w-full h-auto rounded-2xl shadow-xl"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent rounded-2xl"></div>
@@ -62,13 +62,13 @@ export function Hero() {
             
             {/* Floating elements */}
             <div className="absolute -top-4 -left-4 bg-card border border-border rounded-lg p-4 shadow-lg animate-scale-in" style={{ animationDelay: "0.4s" }}>
-              <div className="text-sm font-medium">Pedidos Online</div>
-              <div className="text-2xl font-bold text-success">+127%</div>
+              <div className="text-sm font-medium">ROI Mensal</div>
+              <div className="text-2xl font-bold text-success">+24.8%</div>
             </div>
             
             <div className="absolute -bottom-4 -right-4 bg-card border border-border rounded-lg p-4 shadow-lg animate-scale-in" style={{ animationDelay: "0.6s" }}>
-              <div className="text-sm font-medium">Satisfação</div>
-              <div className="text-2xl font-bold text-primary">98%</div>
+              <div className="text-sm font-medium">Trades com Sucesso</div>
+              <div className="text-2xl font-bold text-primary">92%</div>
             </div>
           </div>
         </div>

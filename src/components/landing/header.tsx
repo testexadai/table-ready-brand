@@ -13,9 +13,9 @@ export function Header() {
           {/* Logo */}
           <div className="flex items-center space-x-2">
             <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">R</span>
+              <span className="text-primary-foreground font-bold text-lg">C</span>
             </div>
-            <span className="font-bold text-xl">RestaurantOS</span>
+            <span className="font-bold text-xl">CryptoBot</span>
           </div>
 
           {/* Desktop Navigation */}
@@ -29,7 +29,7 @@ export function Header() {
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-4">
             <NavLink href="/login">Entrar</NavLink>
-            <Button>Teste Grátis</Button>
+            <Button>Começar Agora</Button>
           </div>
 
           {/* Mobile menu button */}
@@ -52,7 +52,7 @@ export function Header() {
             </nav>
             <div className="flex flex-col space-y-2 pt-4 border-t border-border">
               <NavLink href="/login" className="py-2">Entrar</NavLink>
-              <Button className="w-full">Teste Grátis</Button>
+              <Button className="w-full">Começar Agora</Button>
             </div>
           </div>
         )}

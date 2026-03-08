@@ -1,43 +1,43 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { 
-  Smartphone, 
-  ShoppingCart, 
-  Calendar, 
+  Cpu,
+  Globe,
+  Zap,
   BarChart3, 
-  Palette, 
-  Users 
+  ShieldCheck,
+  TrendingUp
 } from "lucide-react";
 
 const features = [
   {
-    icon: Smartphone,
-    title: "Menu Digital",
-    description: "Cardápio online responsivo com fotos, descrições e preços. Seus clientes podem navegar facilmente pelo menu."
+    icon: Cpu,
+    title: "Estratégias com IA",
+    description: "Algoritmos de aprendizado de máquina que se adaptam às condições mutáveis do mercado de criptomoedas."
   },
   {
-    icon: ShoppingCart,
-    title: "Pedidos Online",
-    description: "Sistema completo de pedidos com carrinho, pagamentos e notificações em tempo real."
+    icon: Globe,
+    title: "Multi-Exchange",
+    description: "Conecte-se às principais exchanges do mundo como Binance, Coinbase e Kraken em um único lugar."
   },
   {
-    icon: Calendar,
-    title: "Reservas de Mesa",
-    description: "Gestão inteligente de reservas com confirmações automáticas e controle de disponibilidade."
+    icon: Zap,
+    title: "Execução Instantânea",
+    description: "Latência ultra-baixa para garantir que suas ordens sejam executadas no melhor preço possível."
   },
   {
     icon: BarChart3,
-    title: "Relatórios Avançados",
-    description: "Dashboard com métricas de vendas, pratos mais vendidos, horários de pico e análises detalhadas."
+    title: "Analytics Avançado",
+    description: "Dashboard em tempo real com métricas detalhadas de performance, ROI e histórico de trades."
   },
   {
-    icon: Palette,
-    title: "White-Label",
-    description: "Personalize completamente: logo, cores, tipografia e até mesmo seu próprio domínio."
+    icon: ShieldCheck,
+    title: "Segurança de Elite",
+    description: "Criptografia de ponta a ponta e chaves API seguras. Seus fundos permanecem sempre na sua exchange."
   },
   {
-    icon: Users,
-    title: "Gestão de Equipe",
-    description: "Controle de acesso, permissões e gestão da equipe com diferentes níveis de usuário."
+    icon: TrendingUp,
+    title: "Gestão de Risco",
+    description: "Ferramentas integradas de Stop Loss, Take Profit e Trailing Stop para proteger seu capital."
   }
 ];
 
@@ -47,11 +47,11 @@ export function Features() {
       <div className="container mx-auto px-4">
         <div className="text-center space-y-4 mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold">
-            Tudo que você precisa para modernizar seu negócio
+            Potencialize seus investimentos com automação
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Uma plataforma completa que cresce com o seu estabelecimento, 
-            desde pequenos bares até grandes redes de pizzarias.
+            Uma plataforma robusta projetada para traders de todos os níveis,
+            desde iniciantes até investidores institucionais.
           </p>
         </div>
 

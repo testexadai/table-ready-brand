@@ -5,52 +5,52 @@ import { Check } from "lucide-react";
 
 const plans = [
   {
-    name: "Starter",
-    price: "R$ 97",
+    name: "Iniciante",
+    price: "R$ 149",
     period: "/mês",
-    description: "Perfeito para pequenos bares e lanchonetes",
+    description: "Para quem está começando no trading",
     features: [
-      "Menu digital ilimitado",
-      "Até 100 pedidos/mês",
-      "Reservas básicas",
-      "Relatórios essenciais",
-      "Suporte por email"
+      "Até 3 bots ativos",
+      "Estratégias básicas de IA",
+      "Integração com 2 exchanges",
+      "Histórico de 30 dias",
+      "Suporte via chat"
     ],
-    cta: "Começar Teste Grátis",
+    cta: "Começar Agora",
     popular: false
   },
   {
-    name: "Professional",
-    price: "R$ 197",
+    name: "Pro",
+    price: "R$ 299",
     period: "/mês",
-    description: "Ideal para restaurantes e pizzarias",
+    description: "Para traders sérios e consistentes",
     features: [
-      "Tudo do Starter",
-      "Pedidos ilimitados",
-      "Sistema de reservas avançado",
-      "Relatórios completos",
-      "White-label completo",
-      "Domínio personalizado",
+      "Até 15 bots ativos",
+      "Estratégias avançadas de IA",
+      "Exchanges ilimitadas",
+      "Histórico completo",
+      "Trailing Stop Loss",
+      "Backtesting ilimitado",
       "Suporte prioritário"
     ],
-    cta: "Começar Teste Grátis",
+    cta: "Começar Agora",
     popular: true
   },
   {
-    name: "Enterprise",
-    price: "R$ 397",
+    name: "Expert",
+    price: "R$ 599",
     period: "/mês",
-    description: "Para redes e grandes estabelecimentos",
+    description: "Para gestores de capital e baleias",
     features: [
-      "Tudo do Professional",
-      "Multi-localização",
-      "API personalizada",
-      "Integrações avançadas",
-      "Gestão de franquias",
-      "Suporte 24/7",
-      "Gerente de conta dedicado"
+      "Bots ilimitados",
+      "Acesso antecipado a novas IAs",
+      "API de baixa latência",
+      "Webhooks personalizados",
+      "Gestão de múltiplas contas",
+      "Suporte 24/7 VIP",
+      "Consultoria estratégica"
     ],
-    cta: "Falar com Vendas",
+    cta: "Falar com Especialista",
     popular: false
   }
 ];
@@ -61,11 +61,11 @@ export function Pricing() {
       <div className="container mx-auto px-4">
         <div className="text-center space-y-4 mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold">
-            Planos que crescem com seu negócio
+            Planos que potencializam seus lucros
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Comece gratuitamente e escale conforme sua necessidade. 
-            Todos os planos incluem 14 dias de teste grátis.
+            Escolha o plano ideal para sua jornada no trading.
+            Sem taxas ocultas sobre seus lucros.
           </p>
         </div>
 
