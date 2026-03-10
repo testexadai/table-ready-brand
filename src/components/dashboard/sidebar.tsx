@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   BarChart3,
   Calendar,
@@ -83,28 +84,34 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
       <div className="flex-1 px-3 py-4 space-y-6">
         <nav className="space-y-1">
           {navigation.map((item) => (
-            <Link
-              key={item.name}
-              to={item.href}
-              className={cn(
-                "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                isActive(item.href)
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
-              )}
-            >
-              <item.icon className="h-5 w-5 flex-shrink-0" />
-              {!collapsed && (
-                <>
-                  <span className="ml-3 flex-1">{item.name}</span>
-                  {item.badge && (
+            <Tooltip key={item.name} delayDuration={300}>
+              <TooltipTrigger asChild>
+                <Link
+                  to={item.href}
+                  className={cn(
+                    "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                    isActive(item.href)
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                  )}
+                  aria-label={collapsed ? item.name : undefined}
+                >
+                  <item.icon className="h-5 w-5 flex-shrink-0" />
+                  {!collapsed && <span className="ml-3 flex-1">{item.name}</span>}
+                  {!collapsed && item.badge && (
                     <Badge variant="secondary" className="ml-2 px-2 py-0.5 text-xs">
                       {item.badge}
                     </Badge>
                   )}
-                </>
+                </Link>
+              </TooltipTrigger>
+              {collapsed && (
+                <TooltipContent side="right" className="flex items-center gap-2">
+                  {item.name}
+                  {item.badge && <Badge variant="secondary" className="px-1 py-0 h-4 text-[10px]">{item.badge}</Badge>}
+                </TooltipContent>
               )}
-            </Link>
+            </Tooltip>
           ))}
         </nav>
 
