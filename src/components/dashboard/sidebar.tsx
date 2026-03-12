@@ -5,6 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
   BarChart3,
   Calendar,
   ChevronLeft,
@@ -69,6 +74,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
             size="icon"
             onClick={onToggle}
             className="h-8 w-8"
+            aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
           >
             {collapsed ? (
               <ChevronRight className="h-4 w-4" />
@@ -82,30 +88,41 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
       {/* Navigation */}
       <div className="flex-1 px-3 py-4 space-y-6">
         <nav className="space-y-1">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              to={item.href}
-              className={cn(
-                "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                isActive(item.href)
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
-              )}
-            >
-              <item.icon className="h-5 w-5 flex-shrink-0" />
-              {!collapsed && (
-                <>
-                  <span className="ml-3 flex-1">{item.name}</span>
-                  {item.badge && (
-                    <Badge variant="secondary" className="ml-2 px-2 py-0.5 text-xs">
-                      {item.badge}
-                    </Badge>
-                  )}
-                </>
-              )}
-            </Link>
-          ))}
+          {navigation.map((item) => {
+            const link = (
+              <Link
+                to={item.href}
+                aria-label={collapsed ? item.name : undefined}
+                className={cn(
+                  "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
+                  isActive(item.href)
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                )}
+              >
+                <item.icon className="h-5 w-5 flex-shrink-0" />
+                {!collapsed && (
+                  <>
+                    <span className="ml-3 flex-1">{item.name}</span>
+                    {item.badge && (
+                      <Badge variant="secondary" className="ml-2 px-2 py-0.5 text-xs">
+                        {item.badge}
+                      </Badge>
+                    )}
+                  </>
+                )}
+              </Link>
+            );
+
+            return collapsed ? (
+              <Tooltip key={item.name} delayDuration={0}>
+                <TooltipTrigger asChild>{link}</TooltipTrigger>
+                <TooltipContent side="right">{item.name}</TooltipContent>
+              </Tooltip>
+            ) : (
+              <div key={item.name}>{link}</div>
+            );
+          })}
         </nav>
 
         <Separator />
