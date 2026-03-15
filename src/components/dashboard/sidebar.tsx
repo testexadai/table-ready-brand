@@ -5,6 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
   BarChart3,
   Calendar,
   ChevronLeft,
@@ -15,7 +20,8 @@ import {
   Settings,
   ShoppingCart,
   Users,
-  LogOut
+  LogOut,
+  LucideIcon
 } from "lucide-react";
 
 const navigation = [
@@ -35,6 +41,54 @@ const settings = [
 interface SidebarProps {
   collapsed: boolean;
   onToggle: () => void;
+}
+
+interface NavItemProps {
+  name: string;
+  href: string;
+  icon: LucideIcon;
+  badge?: string;
+  collapsed: boolean;
+  isActive: boolean;
+}
+
+function NavItem({ name, href, icon: Icon, badge, collapsed, isActive }: NavItemProps) {
+  const content = (
+    <Link
+      to={href}
+      aria-label={collapsed ? name : undefined}
+      className={cn(
+        "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
+        isActive
+          ? "bg-primary text-primary-foreground"
+          : "text-muted-foreground hover:text-foreground hover:bg-accent",
+        collapsed && "justify-center px-2"
+      )}
+    >
+      <Icon className="h-5 w-5 flex-shrink-0" />
+      {!collapsed && (
+        <>
+          <span className="ml-3 flex-1">{name}</span>
+          {badge && (
+            <Badge variant="secondary" className="ml-2 px-2 py-0.5 text-xs pointer-events-none">
+              {badge}
+            </Badge>
+          )}
+        </>
+      )}
+    </Link>
+  );
+
+  if (collapsed) {
+    return (
+      <Tooltip delayDuration={0}>
+        <TooltipTrigger asChild>{content}</TooltipTrigger>
+        <TooltipContent side="right">{name}</TooltipContent>
+      </Tooltip>
+    );
+  }
+
+  return content;
 }
 
 export function Sidebar({ collapsed, onToggle }: SidebarProps) {
@@ -64,18 +118,26 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               </div>
             </div>
           )}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onToggle}
-            className="h-8 w-8"
-          >
-            {collapsed ? (
-              <ChevronRight className="h-4 w-4" />
-            ) : (
-              <ChevronLeft className="h-4 w-4" />
-            )}
-          </Button>
+          <Tooltip delayDuration={0}>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={onToggle}
+                className="h-8 w-8"
+                aria-label={collapsed ? "Expandir menu" : "Recolher menu"}
+              >
+                {collapsed ? (
+                  <ChevronRight className="h-4 w-4" />
+                ) : (
+                  <ChevronLeft className="h-4 w-4" />
+                )}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="right">
+              {collapsed ? "Expandir" : "Recolher"}
+            </TooltipContent>
+          </Tooltip>
         </div>
       </div>
 
@@ -83,28 +145,12 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
       <div className="flex-1 px-3 py-4 space-y-6">
         <nav className="space-y-1">
           {navigation.map((item) => (
-            <Link
+            <NavItem
               key={item.name}
-              to={item.href}
-              className={cn(
-                "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                isActive(item.href)
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
-              )}
-            >
-              <item.icon className="h-5 w-5 flex-shrink-0" />
-              {!collapsed && (
-                <>
-                  <span className="ml-3 flex-1">{item.name}</span>
-                  {item.badge && (
-                    <Badge variant="secondary" className="ml-2 px-2 py-0.5 text-xs">
-                      {item.badge}
-                    </Badge>
-                  )}
-                </>
-              )}
-            </Link>
+              {...item}
+              collapsed={collapsed}
+              isActive={isActive(item.href)}
+            />
           ))}
         </nav>
 
@@ -117,35 +163,34 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
             </p>
           )}
           {settings.map((item) => (
-            <Link
+            <NavItem
               key={item.name}
-              to={item.href}
-              className={cn(
-                "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                isActive(item.href)
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
-              )}
-            >
-              <item.icon className="h-5 w-5 flex-shrink-0" />
-              {!collapsed && <span className="ml-3">{item.name}</span>}
-            </Link>
+              {...item}
+              collapsed={collapsed}
+              isActive={isActive(item.href)}
+            />
           ))}
         </nav>
       </div>
 
       {/* User section */}
       <div className="p-3 border-t border-border">
-        <Button
-          variant="ghost"
-          className={cn(
-            "w-full justify-start text-muted-foreground hover:text-foreground",
-            collapsed && "justify-center"
-          )}
-        >
-          <LogOut className="h-5 w-5 flex-shrink-0" />
-          {!collapsed && <span className="ml-3">Sair</span>}
-        </Button>
+        <Tooltip delayDuration={0}>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              className={cn(
+                "w-full justify-start text-muted-foreground hover:text-foreground",
+                collapsed && "justify-center px-2"
+              )}
+              aria-label={collapsed ? "Sair" : undefined}
+            >
+              <LogOut className="h-5 w-5 flex-shrink-0" />
+              {!collapsed && <span className="ml-3">Sair</span>}
+            </Button>
+          </TooltipTrigger>
+          {collapsed && <TooltipContent side="right">Sair</TooltipContent>}
+        </Tooltip>
       </div>
     </div>
   );
