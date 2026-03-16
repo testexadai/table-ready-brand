@@ -10,6 +10,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { Bell, Search, Moon, Sun, Settings, User, LogOut } from "lucide-react";
 import { useState } from "react";
 
@@ -37,25 +42,45 @@ export function Navbar() {
       {/* Actions */}
       <div className="flex items-center space-x-4">
         {/* Theme toggle */}
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={toggleDarkMode}
-          className="h-9 w-9"
-        >
-          {darkMode ? (
-            <Sun className="h-4 w-4" />
-          ) : (
-            <Moon className="h-4 w-4" />
-          )}
-        </Button>
+        <Tooltip delayDuration={0}>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleDarkMode}
+              className="h-9 w-9"
+              aria-label={darkMode ? "Ativar modo claro" : "Ativar modo escuro"}
+            >
+              {darkMode ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            {darkMode ? "Modo Claro" : "Modo Escuro"}
+          </TooltipContent>
+        </Tooltip>
 
         {/* Notifications */}
         <div className="relative">
-          <Button variant="ghost" size="icon" className="h-9 w-9">
-            <Bell className="h-4 w-4" />
-          </Button>
-          <Badge className="absolute -top-1 -right-1 h-5 w-5 text-xs bg-primary text-primary-foreground p-0 flex items-center justify-center">
+          <Tooltip delayDuration={0}>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-9 w-9"
+                aria-label="Ver notificações"
+              >
+                <Bell className="h-4 w-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              Notificações
+            </TooltipContent>
+          </Tooltip>
+          <Badge className="absolute -top-1 -right-1 h-5 w-5 text-xs bg-primary text-primary-foreground p-0 flex items-center justify-center pointer-events-none">
             3
           </Badge>
         </div>
@@ -63,7 +88,7 @@ export function Navbar() {
         {/* User menu */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="relative h-9 w-9 rounded-full">
+            <Button variant="ghost" className="relative h-9 w-9 rounded-full" aria-label="Menu do usuário">
               <Avatar className="h-9 w-9">
                 <AvatarImage src="/avatars/01.png" alt="João Silva" />
                 <AvatarFallback>JS</AvatarFallback>
