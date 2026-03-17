@@ -12,6 +12,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Bell, Search, Moon, Sun, Settings, User, LogOut } from "lucide-react";
 import { useState } from "react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export function Navbar() {
   const [darkMode, setDarkMode] = useState(false);
@@ -37,25 +42,43 @@ export function Navbar() {
       {/* Actions */}
       <div className="flex items-center space-x-4">
         {/* Theme toggle */}
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={toggleDarkMode}
-          className="h-9 w-9"
-        >
-          {darkMode ? (
-            <Sun className="h-4 w-4" />
-          ) : (
-            <Moon className="h-4 w-4" />
-          )}
-        </Button>
+        <Tooltip delayDuration={0}>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleDarkMode}
+              aria-label={darkMode ? "Ativar modo claro" : "Ativar modo escuro"}
+              className="h-9 w-9"
+            >
+              {darkMode ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">
+            {darkMode ? "Ativar modo claro" : "Ativar modo escuro"}
+          </TooltipContent>
+        </Tooltip>
 
         {/* Notifications */}
         <div className="relative">
-          <Button variant="ghost" size="icon" className="h-9 w-9">
-            <Bell className="h-4 w-4" />
-          </Button>
-          <Badge className="absolute -top-1 -right-1 h-5 w-5 text-xs bg-primary text-primary-foreground p-0 flex items-center justify-center">
+          <Tooltip delayDuration={0}>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Ver notificações"
+                className="h-9 w-9"
+              >
+                <Bell className="h-4 w-4" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Ver notificações</TooltipContent>
+          </Tooltip>
+          <Badge className="absolute -top-1 -right-1 h-5 w-5 text-xs bg-primary text-primary-foreground p-0 flex items-center justify-center pointer-events-none">
             3
           </Badge>
         </div>
