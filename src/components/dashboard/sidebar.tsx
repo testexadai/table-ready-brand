@@ -1,9 +1,13 @@
-import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import {
   BarChart3,
   Calendar,
@@ -15,7 +19,8 @@ import {
   Settings,
   ShoppingCart,
   Users,
-  LogOut
+  LogOut,
+  type LucideIcon,
 } from "lucide-react";
 
 const navigation = [
@@ -37,19 +42,73 @@ interface SidebarProps {
   onToggle: () => void;
 }
 
+interface NavItemProps {
+  name: string;
+  href: string;
+  icon: LucideIcon;
+  badge?: string;
+  collapsed: boolean;
+  isActive: boolean;
+}
+
+function NavItem({ name, href, icon: Icon, badge, collapsed, isActive }: NavItemProps) {
+  const content = (
+    <Link
+      to={href}
+      className={cn(
+        "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
+        isActive
+          ? "bg-primary text-primary-foreground"
+          : "text-muted-foreground hover:text-foreground hover:bg-accent"
+      )}
+    >
+      <Icon className="h-5 w-5 flex-shrink-0" />
+      {!collapsed && (
+        <>
+          <span className="ml-3 flex-1">{name}</span>
+          {badge && (
+            <Badge variant="secondary" className="ml-2 px-2 py-0.5 text-xs">
+              {badge}
+            </Badge>
+          )}
+        </>
+      )}
+    </Link>
+  );
+
+  if (collapsed) {
+    return (
+      <Tooltip delayDuration={0}>
+        <TooltipTrigger asChild aria-label={name}>
+          {content}
+        </TooltipTrigger>
+        <TooltipContent side="right">{name}</TooltipContent>
+      </Tooltip>
+    );
+  }
+
+  return content;
+}
+
 export function Sidebar({ collapsed, onToggle }: SidebarProps) {
   const location = useLocation();
 
   const isActive = (href: string) => {
-    return location.pathname === href || 
-           (href !== "/dashboard" && location.pathname.startsWith(href));
+    return (
+      location.pathname === href ||
+      (href !== "/dashboard" && location.pathname.startsWith(href))
+    );
   };
 
+  const toggleLabel = collapsed ? "Expandir menu" : "Recolher menu";
+
   return (
-    <div className={cn(
-      "h-screen bg-card border-r border-border flex flex-col transition-all duration-300",
-      collapsed ? "w-16" : "w-64"
-    )}>
+    <div
+      className={cn(
+        "h-screen bg-card border-r border-border flex flex-col transition-all duration-300",
+        collapsed ? "w-16" : "w-64"
+      )}
+    >
       {/* Header */}
       <div className="p-4 border-b border-border">
         <div className="flex items-center justify-between">
@@ -64,18 +123,23 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               </div>
             </div>
           )}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onToggle}
-            className="h-8 w-8"
-          >
-            {collapsed ? (
-              <ChevronRight className="h-4 w-4" />
-            ) : (
-              <ChevronLeft className="h-4 w-4" />
-            )}
-          </Button>
+          <Tooltip delayDuration={0}>
+            <TooltipTrigger asChild aria-label={toggleLabel}>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={onToggle}
+                className="h-8 w-8"
+              >
+                {collapsed ? (
+                  <ChevronRight className="h-4 w-4" />
+                ) : (
+                  <ChevronLeft className="h-4 w-4" />
+                )}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="right">{toggleLabel}</TooltipContent>
+          </Tooltip>
         </div>
       </div>
 
@@ -83,28 +147,12 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
       <div className="flex-1 px-3 py-4 space-y-6">
         <nav className="space-y-1">
           {navigation.map((item) => (
-            <Link
+            <NavItem
               key={item.name}
-              to={item.href}
-              className={cn(
-                "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                isActive(item.href)
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
-              )}
-            >
-              <item.icon className="h-5 w-5 flex-shrink-0" />
-              {!collapsed && (
-                <>
-                  <span className="ml-3 flex-1">{item.name}</span>
-                  {item.badge && (
-                    <Badge variant="secondary" className="ml-2 px-2 py-0.5 text-xs">
-                      {item.badge}
-                    </Badge>
-                  )}
-                </>
-              )}
-            </Link>
+              {...item}
+              collapsed={collapsed}
+              isActive={isActive(item.href)}
+            />
           ))}
         </nav>
 
@@ -117,35 +165,33 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
             </p>
           )}
           {settings.map((item) => (
-            <Link
+            <NavItem
               key={item.name}
-              to={item.href}
-              className={cn(
-                "flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors",
-                isActive(item.href)
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
-              )}
-            >
-              <item.icon className="h-5 w-5 flex-shrink-0" />
-              {!collapsed && <span className="ml-3">{item.name}</span>}
-            </Link>
+              {...item}
+              collapsed={collapsed}
+              isActive={isActive(item.href)}
+            />
           ))}
         </nav>
       </div>
 
       {/* User section */}
       <div className="p-3 border-t border-border">
-        <Button
-          variant="ghost"
-          className={cn(
-            "w-full justify-start text-muted-foreground hover:text-foreground",
-            collapsed && "justify-center"
-          )}
-        >
-          <LogOut className="h-5 w-5 flex-shrink-0" />
-          {!collapsed && <span className="ml-3">Sair</span>}
-        </Button>
+        <Tooltip delayDuration={0}>
+          <TooltipTrigger asChild aria-label={collapsed ? "Sair" : undefined}>
+            <Button
+              variant="ghost"
+              className={cn(
+                "w-full justify-start text-muted-foreground hover:text-foreground",
+                collapsed && "justify-center"
+              )}
+            >
+              <LogOut className="h-5 w-5 flex-shrink-0" />
+              {!collapsed && <span className="ml-3">Sair</span>}
+            </Button>
+          </TooltipTrigger>
+          {collapsed && <TooltipContent side="right">Sair</TooltipContent>}
+        </Tooltip>
       </div>
     </div>
   );
