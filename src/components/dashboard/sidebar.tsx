@@ -69,6 +69,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
             size="icon"
             onClick={onToggle}
             className="h-8 w-8"
+            aria-label={collapsed ? "Expandir lateral" : "Recolher lateral"}
           >
             {collapsed ? (
               <ChevronRight className="h-4 w-4" />

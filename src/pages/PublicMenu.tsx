@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ShoppingCart, Star, Clock, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 // Mock data for demonstration
 const restaurant = {
@@ -21,7 +22,17 @@ const categories = [
   { id: "entradas", name: "Entradas", count: 6 }
 ];
 
-const menuItems = [
+interface MenuItem {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  image: string;
+  popular?: boolean;
+}
+
+const menuItems: MenuItem[] = [
   {
     id: 1,
     name: "Pizza Margherita",
@@ -67,12 +78,13 @@ const menuItems = [
 
 export default function PublicMenu() {
   const [selectedCategory, setSelectedCategory] = useState("pizzas");
-  const [cart, setCart] = useState<any[]>([]);
+  const [cart, setCart] = useState<MenuItem[]>([]);
 
   const filteredItems = menuItems.filter(item => item.category === selectedCategory);
 
-  const addToCart = (item: any) => {
+  const addToCart = (item: MenuItem) => {
     setCart([...cart, item]);
+    toast.success(`${item.name} adicionado ao carrinho!`);
   };
 
   const cartTotal = cart.reduce((total, item) => total + item.price, 0);
